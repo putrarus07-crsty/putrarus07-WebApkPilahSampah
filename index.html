@@ -2,7 +2,8 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#059669" />
   <title>MISI RESIK</title>
 
   <!-- Tailwind CSS -->
@@ -66,9 +67,9 @@
         </div>
 
         <!-- Tombol Panduan 3 Langkah -->
-        <button onclick="openOnboarding(0)" class="px-2.5 sm:px-3.5 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-extrabold flex items-center gap-1.5 transition active:scale-95">
+        <button onclick="openOnboarding(0)" class="w-9 h-9 sm:w-auto sm:h-auto justify-center px-0 sm:px-3.5 sm:py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-extrabold flex items-center gap-1.5 transition active:scale-95">
           <span>📖</span>
-          <span>Panduan</span>
+          <span class="hidden sm:inline">Panduan</span>
         </button>
 
         <!-- Tombol Mute / Unmute Suara -->
@@ -80,28 +81,28 @@
 
     <!-- Navigasi Desktop (Tab Atas) -->
     <nav class="hidden md:block bg-emerald-50/70 border-t border-emerald-100">
-      <div class="max-w-6xl mx-auto px-6 py-2 flex items-center gap-2">
-        <button onclick="switchTab('conveyor')" id="nav-top-conveyor" class="nav-tab-btn px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition">
-          <span>🏭</span> Tantangan Ban Berjalan
+      <div class="max-w-6xl mx-auto px-4 lg:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button onclick="switchTab('conveyor')" id="nav-top-conveyor" class="nav-tab-btn whitespace-nowrap shrink-0 px-3 lg:px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition">
+          <span>🏭</span> <span class="hidden lg:inline">Tantangan Ban Berjalan</span><span class="lg:hidden">Ban Berjalan</span>
         </button>
-        <button onclick="switchTab('quiz')" id="nav-top-quiz" class="nav-tab-btn px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition">
-          <span>🧠</span> Kuis Mitos vs Fakta
+        <button onclick="switchTab('quiz')" id="nav-top-quiz" class="nav-tab-btn whitespace-nowrap shrink-0 px-3 lg:px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition">
+          <span>🧠</span> <span class="hidden lg:inline">Kuis Mitos vs Fakta</span><span class="lg:hidden">Kuis</span>
         </button>
-        <button onclick="switchTab('kamus')" id="nav-top-kamus" class="nav-tab-btn px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition">
-          <span>📚</span> Kamus & Panduan Sampah
+        <button onclick="switchTab('kamus')" id="nav-top-kamus" class="nav-tab-btn whitespace-nowrap shrink-0 px-3 lg:px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition">
+          <span>📚</span> <span class="hidden lg:inline">Kamus & Panduan Sampah</span><span class="lg:hidden">Kamus</span>
         </button>
-        <button onclick="switchTab('video')" id="nav-top-video" class="nav-tab-btn px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition">
+        <button onclick="switchTab('video')" id="nav-top-video" class="nav-tab-btn whitespace-nowrap shrink-0 px-3 lg:px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition">
           <span>📺</span> Video Berita
         </button>
-        <button onclick="switchTab('dashboard')" id="nav-top-dashboard" class="nav-tab-btn px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition">
-          <span>🌍</span> Dashboard Eco-Hero
+        <button onclick="switchTab('dashboard')" id="nav-top-dashboard" class="nav-tab-btn whitespace-nowrap shrink-0 px-3 lg:px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 transition">
+          <span>🌍</span> <span class="hidden lg:inline">Dashboard Eco-Hero</span><span class="lg:hidden">Eco-Hero</span>
         </button>
       </div>
     </nav>
   </header>
 
   <!-- ==================== NOTIFIKASI TOAST RAMAH ==================== -->
-  <div id="toast-container" class="fixed top-20 right-3 left-3 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed top-16 sm:top-20 right-3 left-3 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ==================== KONTEN UTAMA ==================== -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
@@ -109,10 +110,10 @@
     <!-- ============================================================
         TAB 1: MODE GAME 1 — TANTANGAN BAN BERJALAN (CONVEYOR SORT)
         ============================================================ -->
-    <section id="view-conveyor" class="space-y-4 sm:space-y-5">
+    <section id="view-conveyor" class="flex flex-col gap-3 sm:gap-5">
 
       <!-- Banner Panduan Singkat Interaksi (Ramah Pemula) -->
-      <div class="bg-white rounded-3xl border border-emerald-200 p-3.5 sm:p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div class="order-1 bg-white rounded-3xl border border-emerald-200 p-3.5 sm:p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div class="flex items-start sm:items-center gap-3">
           <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0">
             👆
@@ -129,23 +130,23 @@
         </div>
 
         <!-- Pemilih Tingkat Kesulitan -->
-        <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-2xl self-start lg:self-auto shrink-0">
-          <button onclick="setDifficulty('santai')" id="diff-santai" class="diff-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
+        <div class="grid grid-cols-3 sm:flex items-center gap-1.5 bg-slate-100 p-1 rounded-2xl w-full sm:w-auto sm:self-start lg:self-auto shrink-0">
+          <button onclick="setDifficulty('santai')" id="diff-santai" class="diff-btn px-3 py-2.5 sm:py-1.5 rounded-xl text-xs font-extrabold text-center transition">
             🐢 Santai
           </button>
-          <button onclick="setDifficulty('normal')" id="diff-normal" class="diff-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
+          <button onclick="setDifficulty('normal')" id="diff-normal" class="diff-btn px-3 py-2.5 sm:py-1.5 rounded-xl text-xs font-extrabold text-center transition">
             ⚡ Normal
           </button>
-          <button onclick="setDifficulty('cepat')" id="diff-cepat" class="diff-btn px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
+          <button onclick="setDifficulty('cepat')" id="diff-cepat" class="diff-btn px-3 py-2.5 sm:py-1.5 rounded-xl text-xs font-extrabold text-center transition">
             🚀 Cepat
           </button>
         </div>
       </div>
 
       <!-- Bar Status Game (Nyawa, Kombo, Skor Sesi, Bantuan) -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+      <div class="order-2 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
         <!-- Nyawa -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-3 flex items-center justify-between shadow-sm">
+        <div class="bg-white rounded-2xl border border-slate-200 p-2.5 sm:p-3 flex items-center justify-between gap-1 shadow-sm">
           <div>
             <div class="text-[11px] font-bold text-slate-400 uppercase">Kesempatan</div>
             <div id="game-lives" class="text-base sm:text-lg tracking-wider mt-0.5">❤️❤️❤️</div>
@@ -154,7 +155,7 @@
         </div>
 
         <!-- Kombo -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-3 flex items-center justify-between shadow-sm">
+        <div class="bg-white rounded-2xl border border-slate-200 p-2.5 sm:p-3 flex items-center justify-between gap-1 shadow-sm">
           <div>
             <div class="text-[11px] font-bold text-slate-400 uppercase">Kombo Beruntun</div>
             <div id="game-combo" class="text-base sm:text-lg font-extrabold text-amber-600 mt-0.5">0x</div>
@@ -163,7 +164,7 @@
         </div>
 
         <!-- Skor Sesi -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-3 flex items-center justify-between shadow-sm">
+        <div class="bg-white rounded-2xl border border-slate-200 p-2.5 sm:p-3 flex items-center justify-between gap-1 shadow-sm">
           <div>
             <div class="text-[11px] font-bold text-slate-400 uppercase">Poin Sesi Ini</div>
             <div id="game-session-score" class="text-base sm:text-lg font-extrabold text-emerald-600 mt-0.5">0</div>
@@ -172,7 +173,7 @@
         </div>
 
         <!-- Tombol Lihat Petunjuk -->
-        <button onclick="showConveyorHint()" class="bg-amber-50 hover:bg-amber-100 active:scale-95 rounded-2xl border-2 border-amber-300 p-3 flex items-center justify-center gap-2 shadow-sm transition">
+        <button onclick="showConveyorHint()" class="bg-amber-50 hover:bg-amber-100 active:scale-95 rounded-2xl border-2 border-amber-300 p-2.5 sm:p-3 flex items-center justify-center gap-2 shadow-sm transition">
           <span class="text-xl">💡</span>
           <div class="text-left">
             <div class="text-xs sm:text-sm font-extrabold text-amber-950">Lihat Petunjuk</div>
@@ -182,10 +183,10 @@
       </div>
 
       <!-- AREA BAN BERJALAN (CONVEYOR STAGE) -->
-      <div id="conveyor-stage" class="relative bg-gradient-to-b from-sky-100/80 via-white to-slate-100 rounded-3xl border-2 border-slate-200 p-4 sm:p-6 shadow-md overflow-hidden">
+      <div id="conveyor-stage" class="order-3 relative scroll-mt-20 bg-gradient-to-b from-sky-100/80 via-white to-slate-100 rounded-3xl border-2 border-slate-200 p-3 sm:p-6 shadow-md overflow-hidden">
 
         <!-- Bilah Kemajuan Waktu Ban Berjalan -->
-        <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-2">
+        <div class="flex items-center justify-between gap-2 text-[11px] sm:text-xs font-bold text-slate-500 mb-2">
           <span id="conveyor-status-label">Siap memulai pemilahan sampah!</span>
           <span id="conveyor-timer-label">Waktu Item: --</span>
         </div>
@@ -194,7 +195,7 @@
         </div>
 
         <!-- Jalur Gerak Item Sampah -->
-        <div class="relative min-h-[175px] sm:min-h-[195px] flex flex-col items-center justify-center">
+        <div class="relative min-h-[150px] sm:min-h-[195px] flex flex-col items-center justify-center">
 
           <!-- Overlay Layar Mulai / Game Over -->
           <div id="conveyor-overlay" class="z-20 text-center max-w-md mx-auto bg-white/95 backdrop-blur-sm p-5 sm:p-6 rounded-3xl border-2 border-emerald-200 shadow-lg space-y-3">
@@ -211,22 +212,22 @@
           </div>
 
           <!-- Kartu Item Sampah Aktif -->
-          <div id="active-waste-wrapper" class="hidden w-full relative h-40 sm:h-44 flex items-center">
+          <div id="active-waste-wrapper" class="hidden w-full relative h-36 sm:h-44 flex items-center">
             <div
               id="active-waste-card"
               draggable="true"
               onclick="toggleSelectWasteItem()"
-              class="absolute z-10 cursor-grab active:cursor-grabbing select-none bg-white border-4 border-emerald-400 rounded-3xl px-4 py-3 sm:px-5 sm:py-4 shadow-xl flex flex-col items-center text-center transition-transform duration-150 hover:scale-105"
+              class="absolute z-10 cursor-grab active:cursor-grabbing select-none bg-white border-[3px] sm:border-4 border-emerald-400 rounded-2xl sm:rounded-3xl px-3 py-2 sm:px-5 sm:py-4 max-w-[10.5rem] sm:max-w-none shadow-xl flex flex-col items-center text-center transition-transform duration-150 hover:scale-105"
               style="left: 5%;"
             >
               <span id="waste-selected-badge" class="mb-1 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                ✓ Terpilih — Tap Tong Tujuan!
+                ✓ Terpilih<span class="hidden sm:inline"> — Tap Tong Tujuan!</span>
               </span>
               <div id="waste-item-visual" class="text-4xl sm:text-5xl animate-float my-0.5">🍌</div>
-              <div id="waste-item-name" class="font-eco text-sm sm:text-base font-bold text-slate-900 whitespace-nowrap">
+              <div id="waste-item-name" class="font-eco text-sm sm:text-base font-bold text-slate-900 leading-tight sm:whitespace-nowrap">
                 Kulit Pisang
               </div>
-              <div id="waste-item-sub" class="text-[11px] font-semibold text-slate-500 whitespace-nowrap">
+              <div id="waste-item-sub" class="text-[11px] font-semibold text-slate-500 leading-tight sm:whitespace-nowrap">
                 Sisa buah-buahan
               </div>
             </div>
@@ -237,7 +238,7 @@
             <div id="belt-track" class="h-5 sm:h-6 w-full rounded-full conveyor-belt conveyor-paused border-2 border-slate-600 shadow-inner"></div>
             <div class="flex justify-between px-4 mt-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
               <span>⬅️ Arah Jalan Sampah</span>
-              <span>Jalur Pemilahan</span>
+              <span class="hidden sm:inline">Jalur Pemilahan</span>
             </div>
           </div>
         </div>
@@ -253,111 +254,111 @@
       </div>
 
       <!-- 5 TONG SAMPAH KATEGORI UTAMA (KONTRAS & RAMAH BUTA WARNA DENGAN IKON + TEKS) -->
-      <div>
-        <div class="flex items-center justify-between mb-2.5 px-1">
-          <h3 class="font-eco text-base sm:text-lg font-bold text-slate-800">
+      <div id="bin-dock" class="order-5 sticky z-30 -mx-3 px-3 pt-1.5 pb-2 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-6px_16px_rgba(15,23,42,0.08)] md:static md:mx-0 md:p-0 md:bg-transparent md:backdrop-blur-none md:border-0 md:shadow-none">
+        <div class="flex items-center justify-between mb-1 sm:mb-2.5 px-1">
+          <h3 class="font-eco text-xs sm:text-lg font-bold text-slate-800">
             Pilih Tong Sampah Tujuan:
           </h3>
-          <span class="text-xs font-semibold text-slate-500">Tap tong atau tarik sampah ke sini</span>
+          <span class="hidden sm:inline text-xs font-semibold text-slate-500">Tap tong atau tarik sampah ke sini</span>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
+        <div class="grid grid-cols-5 sm:grid-cols-3 lg:grid-cols-5 gap-1.5 sm:gap-3">
 
           <!-- 1. ORGANIK (HIJAU) -->
           <button
-            onclick="handleBinChoice('organik')"
+            data-bin="organik" onclick="handleBinChoice('organik')"
             ondragover="allowBinDrop(event, this)"
             ondragleave="leaveBinDrop(this)"
             ondrop="dropOnBin(event, 'organik', this)"
-            class="group bg-green-600 hover:bg-green-500 active:scale-95 text-white rounded-3xl p-3.5 sm:p-4 border-b-4 border-green-800 shadow-md transition flex flex-col items-center text-center"
+            class="group bg-green-600 hover:bg-green-500 active:scale-95 text-white rounded-xl sm:rounded-3xl p-1 pt-1.5 sm:p-4 min-w-0 border-b-4 border-green-800 shadow-md transition flex flex-col items-center text-center"
           >
-            <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl sm:text-3xl mb-1.5 group-hover:scale-110 transition">
+            <div class="w-8 h-8 min-[400px]:w-9 min-[400px]:h-9 sm:w-12 sm:h-12 rounded-lg sm:rounded-2xl bg-white/20 flex items-center justify-center text-lg min-[400px]:text-xl sm:text-3xl mb-0.5 sm:mb-1.5 group-hover:scale-110 transition">
               🌿
             </div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-green-800/60 px-2 py-0.5 rounded-full mb-1">
+            <span class="hidden sm:inline-block text-[10px] font-extrabold uppercase tracking-wider bg-green-800/60 px-2 py-0.5 rounded-full mb-1">
               HIJAU • KOMPOS
             </span>
-            <span class="font-eco text-base sm:text-lg font-bold leading-tight">Organik</span>
-            <span class="text-[11px] text-green-100 mt-0.5 leading-snug">Sisa makanan, daun, kulit buah</span>
+            <span class="font-eco text-[10px] min-[400px]:text-[11px] sm:text-lg font-bold leading-tight break-words">Organik</span>
+            <span class="hidden sm:block text-[11px] text-green-100 mt-0.5 leading-snug">Sisa makanan, daun, kulit buah</span>
           </button>
 
           <!-- 2. ANORGANIK DAUR ULANG (KUNING) -->
           <button
-            onclick="handleBinChoice('anorganik')"
+            data-bin="anorganik" onclick="handleBinChoice('anorganik')"
             ondragover="allowBinDrop(event, this)"
             ondragleave="leaveBinDrop(this)"
             ondrop="dropOnBin(event, 'anorganik', this)"
-            class="group bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 rounded-3xl p-3.5 sm:p-4 border-b-4 border-amber-600 shadow-md transition flex flex-col items-center text-center"
+            class="group bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 rounded-xl sm:rounded-3xl p-1 pt-1.5 sm:p-4 min-w-0 border-b-4 border-amber-600 shadow-md transition flex flex-col items-center text-center"
           >
-            <div class="w-12 h-12 rounded-2xl bg-white/45 flex items-center justify-center text-2xl sm:text-3xl mb-1.5 group-hover:scale-110 transition">
+            <div class="w-8 h-8 min-[400px]:w-9 min-[400px]:h-9 sm:w-12 sm:h-12 rounded-lg sm:rounded-2xl bg-white/45 flex items-center justify-center text-lg min-[400px]:text-xl sm:text-3xl mb-0.5 sm:mb-1.5 group-hover:scale-110 transition">
               ♻️
             </div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-amber-600/25 text-amber-950 px-2 py-0.5 rounded-full mb-1">
+            <span class="hidden sm:inline-block text-[10px] font-extrabold uppercase tracking-wider bg-amber-600/25 text-amber-950 px-2 py-0.5 rounded-full mb-1">
               KUNING • DAUR ULANG
             </span>
-            <span class="font-eco text-base sm:text-lg font-bold leading-tight">Anorganik</span>
-            <span class="text-[11px] text-slate-800 mt-0.5 leading-snug">Botol plastik, kardus, kaleng, kaca</span>
+            <span class="font-eco text-[10px] min-[400px]:text-[11px] sm:text-lg font-bold leading-tight break-words">Anorganik</span>
+            <span class="hidden sm:block text-[11px] text-slate-800 mt-0.5 leading-snug">Botol plastik, kardus, kaleng, kaca</span>
           </button>
 
           <!-- 3. B3 / BERBAHAYA (MERAH) -->
           <button
-            onclick="handleBinChoice('b3')"
+            data-bin="b3" onclick="handleBinChoice('b3')"
             ondragover="allowBinDrop(event, this)"
             ondragleave="leaveBinDrop(this)"
             ondrop="dropOnBin(event, 'b3', this)"
-            class="group bg-red-600 hover:bg-red-500 active:scale-95 text-white rounded-3xl p-3.5 sm:p-4 border-b-4 border-red-800 shadow-md transition flex flex-col items-center text-center"
+            class="group bg-red-600 hover:bg-red-500 active:scale-95 text-white rounded-xl sm:rounded-3xl p-1 pt-1.5 sm:p-4 min-w-0 border-b-4 border-red-800 shadow-md transition flex flex-col items-center text-center"
           >
-            <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl sm:text-3xl mb-1.5 group-hover:scale-110 transition">
+            <div class="w-8 h-8 min-[400px]:w-9 min-[400px]:h-9 sm:w-12 sm:h-12 rounded-lg sm:rounded-2xl bg-white/20 flex items-center justify-center text-lg min-[400px]:text-xl sm:text-3xl mb-0.5 sm:mb-1.5 group-hover:scale-110 transition">
               ☣️
             </div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-red-900/60 px-2 py-0.5 rounded-full mb-1">
+            <span class="hidden sm:inline-block text-[10px] font-extrabold uppercase tracking-wider bg-red-900/60 px-2 py-0.5 rounded-full mb-1">
               MERAH • BERBAHAYA
             </span>
-            <span class="font-eco text-base sm:text-lg font-bold leading-tight">Sampah B3</span>
-            <span class="text-[11px] text-red-100 mt-0.5 leading-snug">Baterai, obat kedaluwarsa, aerosol</span>
+            <span class="font-eco text-[10px] min-[400px]:text-[11px] sm:text-lg font-bold leading-tight break-words">Sampah B3</span>
+            <span class="hidden sm:block text-[11px] text-red-100 mt-0.5 leading-snug">Baterai, obat kedaluwarsa, aerosol</span>
           </button>
 
           <!-- 4. E-WASTE / ELEKTRONIK (UNGU) -->
           <button
-            onclick="handleBinChoice('ewaste')"
+            data-bin="ewaste" onclick="handleBinChoice('ewaste')"
             ondragover="allowBinDrop(event, this)"
             ondragleave="leaveBinDrop(this)"
             ondrop="dropOnBin(event, 'ewaste', this)"
-            class="group bg-purple-600 hover:bg-purple-500 active:scale-95 text-white rounded-3xl p-3.5 sm:p-4 border-b-4 border-purple-800 shadow-md transition flex flex-col items-center text-center"
+            class="group bg-purple-600 hover:bg-purple-500 active:scale-95 text-white rounded-xl sm:rounded-3xl p-1 pt-1.5 sm:p-4 min-w-0 border-b-4 border-purple-800 shadow-md transition flex flex-col items-center text-center"
           >
-            <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl sm:text-3xl mb-1.5 group-hover:scale-110 transition">
+            <div class="w-8 h-8 min-[400px]:w-9 min-[400px]:h-9 sm:w-12 sm:h-12 rounded-lg sm:rounded-2xl bg-white/20 flex items-center justify-center text-lg min-[400px]:text-xl sm:text-3xl mb-0.5 sm:mb-1.5 group-hover:scale-110 transition">
               🔌
             </div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-purple-900/60 px-2 py-0.5 rounded-full mb-1">
+            <span class="hidden sm:inline-block text-[10px] font-extrabold uppercase tracking-wider bg-purple-900/60 px-2 py-0.5 rounded-full mb-1">
               UNGU • ELEKTRONIK
             </span>
-            <span class="font-eco text-base sm:text-lg font-bold leading-tight">E-Waste</span>
-            <span class="text-[11px] text-purple-100 mt-0.5 leading-snug">Kabel rusak, HP bekas, lampu LED</span>
+            <span class="font-eco text-[10px] min-[400px]:text-[11px] sm:text-lg font-bold leading-tight break-words">E-Waste</span>
+            <span class="hidden sm:block text-[11px] text-purple-100 mt-0.5 leading-snug">Kabel rusak, HP bekas, lampu LED</span>
           </button>
 
           <!-- 5. RESIDU (ABU-ABU) -->
           <button
-            onclick="handleBinChoice('residu')"
+            data-bin="residu" onclick="handleBinChoice('residu')"
             ondragover="allowBinDrop(event, this)"
             ondragleave="leaveBinDrop(this)"
             ondrop="dropOnBin(event, 'residu', this)"
-            class="col-span-2 sm:col-span-1 group bg-slate-600 hover:bg-slate-500 active:scale-95 text-white rounded-3xl p-3.5 sm:p-4 border-b-4 border-slate-800 shadow-md transition flex flex-col items-center text-center"
+            class="group bg-slate-600 hover:bg-slate-500 active:scale-95 text-white rounded-xl sm:rounded-3xl p-1 pt-1.5 sm:p-4 min-w-0 border-b-4 border-slate-800 shadow-md transition flex flex-col items-center text-center"
           >
-            <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl sm:text-3xl mb-1.5 group-hover:scale-110 transition">
+            <div class="w-8 h-8 min-[400px]:w-9 min-[400px]:h-9 sm:w-12 sm:h-12 rounded-lg sm:rounded-2xl bg-white/20 flex items-center justify-center text-lg min-[400px]:text-xl sm:text-3xl mb-0.5 sm:mb-1.5 group-hover:scale-110 transition">
               🗑️
             </div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-slate-800/70 px-2 py-0.5 rounded-full mb-1">
+            <span class="hidden sm:inline-block text-[10px] font-extrabold uppercase tracking-wider bg-slate-800/70 px-2 py-0.5 rounded-full mb-1">
               ABU-ABU • TPA
             </span>
-            <span class="font-eco text-base sm:text-lg font-bold leading-tight">Residu</span>
-            <span class="text-[11px] text-slate-200 mt-0.5 leading-snug">Popok, tisu bekas, puntung rokok</span>
+            <span class="font-eco text-[10px] min-[400px]:text-[11px] sm:text-lg font-bold leading-tight break-words">Residu</span>
+            <span class="hidden sm:block text-[11px] text-slate-200 mt-0.5 leading-snug">Popok, tisu bekas, puntung rokok</span>
           </button>
 
         </div>
       </div>
 
       <!-- KARTU UMPAN BALIK INSTAN ("KENAPA MASUK TONG INI?") -->
-      <div id="feedback-card" class="hidden bg-white rounded-3xl border-2 p-4 sm:p-5 shadow-md animate-pop">
+      <div id="feedback-card" class="hidden order-4 md:order-6 bg-white rounded-3xl border-2 p-3.5 sm:p-5 shadow-md animate-pop">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-start gap-3.5">
             <div id="fb-icon" class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0">
@@ -385,7 +386,7 @@
               </div>
             </div>
           </div>
-          <button onclick="nextConveyorItemManual()" class="px-4 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shrink-0 self-end sm:self-center transition">
+          <button onclick="nextConveyorItemManual()" class="w-full sm:w-auto px-4 py-3 sm:py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shrink-0 sm:self-center transition">
             Lanjut Sampah Berikutnya ➡️
           </button>
         </div>
@@ -397,7 +398,7 @@
         TAB 2: MODE GAME 2 — KUIS CERDAS & MITOS VS FAKTA SAMPAH
         ============================================================ -->
     <section id="view-quiz" class="hidden space-y-5">
-      <div class="bg-white rounded-3xl border border-sky-200 p-5 sm:p-6 shadow-sm">
+      <div class="bg-white rounded-3xl border border-sky-200 p-4 sm:p-6 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
           <div>
             <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600">
@@ -449,28 +450,28 @@
               id="kamus-search-input"
               type="text"
               oninput="renderKamusList()"
-              placeholder="Ketik nama sampah (contoh: botol, baterai, popok, minyak jelantah, kaca)..."
-              class="w-full pl-10 pr-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-sm outline-none transition"
+              placeholder="Cari sampah (botol, baterai, popok...)"
+              class="w-full pl-10 pr-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:border-emerald-500 focus:bg-white text-base sm:text-sm outline-none transition"
             />
           </div>
 
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 md:pb-0">
-            <button onclick="setKamusFilter('semua')" id="kfilter-semua" class="kfilter-btn px-3.5 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap transition">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 md:pb-0 -mx-1 px-1">
+            <button onclick="setKamusFilter('semua')" id="kfilter-semua" class="kfilter-btn shrink-0 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap transition">
               Semua (20)
             </button>
-            <button onclick="setKamusFilter('organik')" id="kfilter-organik" class="kfilter-btn px-3.5 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap transition">
+            <button onclick="setKamusFilter('organik')" id="kfilter-organik" class="kfilter-btn shrink-0 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap transition">
               🌿 Organik
             </button>
-            <button onclick="setKamusFilter('anorganik')" id="kfilter-anorganik" class="kfilter-btn px-3.5 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap transition">
+            <button onclick="setKamusFilter('anorganik')" id="kfilter-anorganik" class="kfilter-btn shrink-0 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap transition">
               ♻️ Anorganik
             </button>
-            <button onclick="setKamusFilter('b3')" id="kfilter-b3" class="kfilter-btn px-3.5 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap transition">
+            <button onclick="setKamusFilter('b3')" id="kfilter-b3" class="kfilter-btn shrink-0 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap transition">
               ☣️ B3
             </button>
-            <button onclick="setKamusFilter('ewaste')" id="kfilter-ewaste" class="kfilter-btn px-3.5 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap transition">
+            <button onclick="setKamusFilter('ewaste')" id="kfilter-ewaste" class="kfilter-btn shrink-0 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap transition">
               🔌 E-Waste
             </button>
-            <button onclick="setKamusFilter('residu')" id="kfilter-residu" class="kfilter-btn px-3.5 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap transition">
+            <button onclick="setKamusFilter('residu')" id="kfilter-residu" class="kfilter-btn shrink-0 px-3.5 py-2.5 rounded-2xl text-xs font-extrabold whitespace-nowrap transition">
               🗑️ Residu
             </button>
           </div>
@@ -528,7 +529,7 @@
     <section id="view-dashboard" class="hidden space-y-5">
 
       <!-- Kartu Profil Level Eco-Hero -->
-      <div class="bg-gradient-to-br from-emerald-600 via-teal-600 to-sky-600 text-white rounded-3xl p-5 sm:p-7 shadow-lg">
+      <div class="bg-gradient-to-br from-emerald-600 via-teal-600 to-sky-600 text-white rounded-3xl p-4 sm:p-7 shadow-lg">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex items-center gap-4">
             <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-white/20 backdrop-blur-sm border-2 border-white/40 flex items-center justify-center text-4xl sm:text-5xl shrink-0">
@@ -538,7 +539,7 @@
               <span class="text-xs font-extrabold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">
                 PROFIL PAHLAWAN LINGKUNGAN
               </span>
-              <h2 id="dash-level-title" class="font-eco text-2xl sm:text-3xl font-bold mt-1.5">
+              <h2 id="dash-level-title" class="font-eco text-xl sm:text-3xl font-bold mt-1.5">
                 Level 1: Pemula Hijau
               </h2>
               <p id="dash-next-level-text" class="text-xs sm:text-sm text-emerald-50 mt-0.5">
@@ -630,7 +631,7 @@
   </main>
 
   <!-- ==================== NAVIGASI BAWAH MOBILE (BOTTOM NAV) ==================== -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 shadow-lg">
+  <nav class="safe-bottom md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 shadow-lg">
     <div class="grid grid-cols-5 gap-1">
       <button onclick="switchTab('conveyor')" id="nav-bot-conveyor" class="nav-bot-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-extrabold transition">
         <span class="text-lg leading-none mb-0.5">🏭</span>
@@ -657,7 +658,7 @@
 
   <!-- ==================== MODAL ONBOARDING 3 LANGKAH (FIRST-TIME TOUR) ==================== -->
   <div id="onboarding-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-3 sm:p-4">
-    <div class="bg-white max-w-xl w-full rounded-3xl border-2 border-emerald-300 shadow-2xl overflow-hidden animate-pop">
+    <div class="bg-white max-w-xl w-full max-h-[92vh] max-h-[92dvh] overflow-y-auto rounded-3xl border-2 border-emerald-300 shadow-2xl animate-pop">
 
       <!-- Header Modal -->
       <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-5 py-4 flex items-center justify-between">
@@ -697,7 +698,7 @@
 
   <!-- ==================== MODAL KONFIRMASI RESET PROGRES ==================== -->
   <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
-    <div class="bg-white max-w-md w-full rounded-3xl border-2 border-rose-200 p-6 space-y-4 shadow-2xl animate-pop">
+    <div class="bg-white max-w-md w-full max-h-[92dvh] overflow-y-auto rounded-3xl border-2 border-rose-200 p-5 sm:p-6 space-y-4 shadow-2xl animate-pop">
       <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl">
         ⚠️
       </div>
