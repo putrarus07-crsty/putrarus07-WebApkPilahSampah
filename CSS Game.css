@@ -77,3 +77,77 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* ============================================================
+   RESPONSIF & RAMAH SENTUH (HP, tablet, desktop)
+   ============================================================ */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hilangkan jeda 300ms & zoom ganda saat tap tombol */
+button, a, [onclick] {
+  touch-action: manipulation;
+}
+
+/* Kartu sampah: boleh diseret dengan jari tanpa menggulung halaman */
+#active-waste-card {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Area aman (notch / home indicator) untuk navigasi bawah */
+.safe-bottom {
+  padding-bottom: calc(0.375rem + env(safe-area-inset-bottom, 0px)) !important;
+  padding-left: calc(0.5rem + env(safe-area-inset-left, 0px)) !important;
+  padding-right: calc(0.5rem + env(safe-area-inset-right, 0px)) !important;
+}
+
+/* HP: ruang bawah untuk navigasi + dock tong lengket */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #bin-dock {
+    bottom: calc(3.7rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Bayangan tong saat ditarik (drag) dengan jari */
+.touch-ghost {
+  position: fixed !important;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.95;
+  transform: scale(1.06) rotate(-3deg);
+  box-shadow: 0 18px 30px rgba(15, 23, 42, 0.25);
+}
+
+/* HP landscape (layar pendek): dock tidak lengket agar tidak menutupi arena */
+@media (max-height: 520px) and (orientation: landscape) {
+  #bin-dock {
+    position: static !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Layar sangat kecil (<= 340px) */
+@media (max-width: 340px) {
+  .font-eco { letter-spacing: -0.01em; }
+}
+
+/* Hormati pengaturan "kurangi gerakan" */
+@media (prefers-reduced-motion: reduce) {
+  .conveyor-belt, .animate-float, .animate-pop, .animate-shake {
+    animation: none !important;
+  }
+}
