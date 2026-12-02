@@ -708,8 +708,8 @@ function switchTab(tabName) {
 
     if (topBtn) {
       topBtn.className = isActive
-        ? 'nav-tab-btn px-4 py-2 rounded-xl text-sm font-extrabold flex items-center gap-2 bg-emerald-600 text-white shadow-sm transition'
-        : 'nav-tab-btn px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 hover:bg-emerald-100/70 transition';
+        ? 'nav-tab-btn whitespace-nowrap shrink-0 px-3 lg:px-4 py-2 rounded-xl text-sm font-extrabold flex items-center gap-2 bg-emerald-600 text-white shadow-sm transition'
+        : 'nav-tab-btn whitespace-nowrap shrink-0 px-3 lg:px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 text-slate-600 hover:bg-emerald-100/70 transition';
     }
     if (botBtn) {
       botBtn.className = isActive
@@ -800,8 +800,8 @@ function setDifficulty(diff) {
   ['santai', 'normal', 'cepat'].forEach(d => {
     const btn = document.getElementById(`diff-${d}`);
     btn.className = d === diff
-      ? 'diff-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shadow-sm transition'
-      : 'diff-btn px-3 py-1.5 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition';
+      ? 'diff-btn px-3 py-2.5 sm:py-1.5 rounded-xl text-xs font-extrabold text-center bg-emerald-600 text-white shadow-sm transition'
+      : 'diff-btn px-3 py-2.5 sm:py-1.5 rounded-xl text-xs font-extrabold text-center text-slate-600 hover:text-slate-900 transition';
   });
 
   showToast(`Mode kecepatan: ${diff.toUpperCase()}`, 'info');
@@ -822,6 +822,12 @@ function startConveyorGame() {
 
   updateConveyorHUD();
   spawnNextWasteItem();
+
+  // Di HP: bawa arena permainan ke layar
+  if (window.innerWidth < 768) {
+    const stage = document.getElementById('conveyor-stage');
+    if (stage) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   if (conveyorState.loopTimer) clearInterval(conveyorState.loopTimer);
   conveyorState.loopTimer = setInterval(tickConveyorLoop, 50);
@@ -880,8 +886,10 @@ function updateWasteCardPosition() {
 
   // Gerakkan kartu dari kanan (70%) ke kiri (4%) secara halus & selalu terlihat utuh
   const card = document.getElementById('active-waste-card');
-  const leftPercent = 4 + ratio * 62;
-  card.style.left = `${leftPercent}%`;
+  const wrapper = document.getElementById('active-waste-wrapper');
+  const maxLeft = Math.max(0, wrapper.clientWidth - card.offsetWidth);
+  const pad = Math.min(10, maxLeft * 0.04);
+  card.style.left = `${pad + ratio * Math.max(0, maxLeft - pad * 2)}px`;
 }
 
 function toggleSelectWasteItem() {
@@ -1021,8 +1029,8 @@ function renderFeedbackCard(isCorrect, item, headline) {
   const catMeta = CATEGORY_META[item.category];
 
   card.className = isCorrect
-    ? 'bg-white rounded-3xl border-2 border-emerald-400 p-4 sm:p-5 shadow-md animate-pop'
-    : 'bg-white rounded-3xl border-2 border-rose-300 p-4 sm:p-5 shadow-md animate-pop';
+    ? 'order-4 md:order-6 bg-white rounded-3xl border-2 border-emerald-400 p-3.5 sm:p-5 shadow-md animate-pop'
+    : 'order-4 md:order-6 bg-white rounded-3xl border-2 border-rose-300 p-3.5 sm:p-5 shadow-md animate-pop';
 
   const iconEl = document.getElementById('fb-icon');
   iconEl.className = isCorrect
@@ -1407,5 +1415,106 @@ window.addEventListener('DOMContentLoaded', () => {
   // Tampilkan Tur Panduan 3 Langkah otomatis bagi pengguna pertama kali
   if (!userProgress.seenOnboarding) {
     openOnboarding(0);
+  }
+});
+
+/**
+ * RESPONSIF: seret dengan jari (touch drag) & penyesuaian saat layar diputar/di-resize
+ * HTML5 Drag & Drop tidak jalan di layar sentuh, jadi dibuat versi sentuhnya.
+ */
+document.addEventListener('DOMContentLoaded', () => {
+  const card = document.getElementById('active-waste-card');
+  if (!card) return;
+
+  let ghost = null;
+  let startX = 0, startY = 0;
+  let tracking = false, moved = false;
+  let hoverBin = null;
+
+  const binAt = (x, y) => {
+    const el = document.elementFromPoint(x, y);
+    return el ? el.closest('[data-bin]') : null;
+  };
+
+  const clearHover = () => {
+    if (hoverBin) hoverBin.classList.remove('bin-drop-active');
+    hoverBin = null;
+  };
+
+  const cleanup = () => {
+    if (ghost) { ghost.remove(); ghost = null; }
+    card.style.opacity = '';
+    clearHover();
+    tracking = false;
+    moved = false;
+  };
+
+  card.addEventListener('touchstart', (e) => {
+    if (!conveyorState.running || conveyorState.pausedForFeedback || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    startX = t.clientX;
+    startY = t.clientY;
+    tracking = true;
+    moved = false;
+  }, { passive: true });
+
+  card.addEventListener('touchmove', (e) => {
+    if (!tracking) return;
+    const t = e.touches[0];
+
+    if (!moved) {
+      if (Math.hypot(t.clientX - startX, t.clientY - startY) < 8) return;
+      moved = true;
+      conveyorState.itemSelected = true;
+      updateWasteCardSelectionUI();
+
+      ghost = card.cloneNode(true);
+      ghost.removeAttribute('id');
+      ghost.removeAttribute('onclick');
+      ghost.removeAttribute('draggable');
+      ghost.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+      ghost.className = card.className + ' touch-ghost';
+      ghost.style.left = '0px';
+      ghost.style.top = '0px';
+      ghost.style.width = card.offsetWidth + 'px';
+      document.body.appendChild(ghost);
+      card.style.opacity = '0.35';
+    }
+
+    e.preventDefault();
+    // Bayangan ditaruh sedikit di atas jari supaya tidak tertutup
+    ghost.style.left = `${t.clientX - ghost.offsetWidth / 2}px`;
+    ghost.style.top = `${t.clientY - ghost.offsetHeight - 24}px`;
+
+    const bin = binAt(t.clientX, t.clientY);
+    if (bin !== hoverBin) {
+      clearHover();
+      hoverBin = bin;
+      if (hoverBin) hoverBin.classList.add('bin-drop-active');
+    }
+  }, { passive: false });
+
+  const finishTouch = (e) => {
+    if (!tracking) return;
+    const wasMoved = moved;
+    let bin = null;
+    if (wasMoved && e.type === 'touchend' && e.changedTouches.length) {
+      const t = e.changedTouches[0];
+      bin = binAt(t.clientX, t.clientY);
+    }
+    cleanup();
+    if (wasMoved) {
+      e.preventDefault(); // cegah "klik hantu" yang akan men-toggle pilihan
+      if (bin && bin.dataset.bin) handleBinChoice(bin.dataset.bin);
+    }
+  };
+  card.addEventListener('touchend', finishTouch, { passive: false });
+  card.addEventListener('touchcancel', finishTouch, { passive: false });
+});
+
+// Putar layar / ubah ukuran jendela: hitung ulang posisi kartu sampah
+window.addEventListener('resize', () => {
+  if (typeof conveyorState !== 'undefined' && conveyorState.running && !conveyorState.pausedForFeedback) {
+    updateWasteCardPosition();
   }
 });
